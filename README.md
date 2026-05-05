@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Study Abroad Frontend Technical Assessment
 
-## Getting Started
+A modern, responsive, and efficient web application built as a technical assessment for "HELP STUDY ABROAD".
 
-First, run the development server:
+## Tech Stack
+- **Framework:** Next.js 14 (App Router)
+- **UI Components:** Material-UI (MUI)
+- **State Management:** Zustand
+- **Authentication:** NextAuth.js
+- **API:** DummyJSON (REST)
+- **Icons:** MUI Icons
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
+- **Admin Authentication:** Secure login using DummyJSON Auth API and NextAuth middleware protection.
+- **User Management:** 
+  - Responsive table listing users with pagination.
+  - Real-time search filter.
+  - Detailed single-user view.
+- **Product Catalog:**
+  - Grid layout for products.
+  - API-side pagination and search.
+  - Category filtering.
+  - Product details with image preview and specifications.
+- **State Management:** Decentralized state using Zustand with async actions.
+- **Performance:** 
+  - Client-side caching implemented in Zustand stores.
+  - Responsive design for all screen sizes.
+  - Optimized API calls.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Why Zustand?
+Zustand was chosen for this project for several reasons:
+1. **Simplicity:** It has a much smaller footprint and less boilerplate compared to Redux.
+2. **Built-in Async Actions:** Handling API calls directly inside the store is intuitive and keeps components clean.
+3. **Performance:** Zustand doesn't require a Provider wrapper (though used for NextAuth), reducing re-renders by allowing components to subscribe only to specific state slices.
+4. **Middleware:** Built-in persistence middleware made it easy to satisfy the "localStorage" requirement for auth.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Caching Strategy
+I implemented a time-based client-side caching strategy within the Zustand stores (`useUserStore` and `useProductStore`).
+- **Mechanism:** Stores keep a `cache` object where keys are generated based on query parameters (limit, skip, query, category).
+- **TTL:** Cached data is considered valid for 5 minutes.
+- **Benefit:** This significantly reduces repeat API calls when navigating back and forth between lists and details, improving user experience and reducing server load.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Instructions
 
-## Learn More
+1. **Clone the repository:**
+   ```bash
+   git clone <repo-url>
+   cd study-abroad-assessment
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Environment Variables:**
+   Create a `.env.local` file (optional for local dev as defaults are handled, but recommended for production):
+   ```env
+   NEXTAUTH_SECRET=your_secret_here
+   NEXTAUTH_URL=http://localhost:3000
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. **Login Credentials:**
+   - **Username:** `emilys`
+   - **Password:** `emilyspass`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+This project is ready to be deployed on Vercel.
